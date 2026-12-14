@@ -18,6 +18,11 @@ import {
   getStorage
 } from '@angular/fire/storage';
 
+import {
+  provideMessaging,
+  getMessaging
+} from '@angular/fire/messaging';
+
 import { environment } from '../environments/environment';
 
 export const appConfig: ApplicationConfig = {
@@ -34,6 +39,10 @@ export const appConfig: ApplicationConfig = {
 
     provideStorage(() =>
       getStorage()
+    ),
+
+    provideMessaging(() =>
+      getMessaging()
     )
   ]
 };
