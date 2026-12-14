@@ -1,0 +1,157 @@
+<div *ngIf="player; else noPlayer" class="player-card gap-3">
+
+    <!-- Capçalera -->
+    <div class="d-flex align-items-start gap-3">
+        <div class="avatar flex-shrink-0 rounded-3 overflow-hidden">
+            <img *ngIf="player.foto" [src]="player.foto" [alt]="player.nombre + ' ' + player.apellidos"
+                class="w-100 h-100 object-fit-cover">
+        </div>
+
+        <div class="flex-grow-1">
+            <small class="text-body-secondary text-uppercase">
+                Dorsal {{ player.dorsal < 10 ? '0' + player.dorsal : player.dorsal }} </small>
+                    <h2 class="card-title fs-4 mb-1">{{ player.nombre }} {{ player.apellidos }}</h2>
+                    <p class="card-position small mb-0">{{ player.posicion }} · Primer equipo</p>
+        </div>
+
+        <div class="d-flex align-items-center gap-2">
+            <app-button
+                *ngIf="!editing"
+                type="button"
+                variant="primary"
+                size="sm"
+                (onClick)="startEdit()">
+                Editar
+            </app-button>
+            <app-button *ngIf="!editing" 
+                variant="icon-danger"
+                [ariaLabel]="'Eliminar a ' + player.nombre + ' ' + player.apellidos"
+                (onClick)="deleteClick.emit(player)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18" />
+                    <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+                    <path d="M10 11v6M14 11v6" />
+                </svg>
+            </app-button>
+            <app-button variant="icon" ariaLabel="Cerrar detalle" (onClick)="close()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="M6 6l12 12" />
+            </svg>
+          </app-button>
+        </div>
+    </div>
+
+    <!-- Mensaje de confirmación / error -->
+    <div *ngIf="message" class="alert py-2 mb-0" [ngClass]="'alert-' + message.type" role="alert">
+        {{ message.text }}
+    </div>
+
+    <!-- MODO LECTURA -->
+    <ng-container *ngIf="!editing; else editForm">
+        <div class="row row-cols-3 g-0 border-top border-bottom py-3">
+            <div class="col" *ngFor="let item of personalInfo">
+                <div class="card-details small">{{ item.label }}</div>
+                <div class="fw-semibold">{{ item.value }}</div>
+            </div>
+        </div>
+
+        <!-- Promedios -->
+        <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-semibold">Promedios por partido</span>
+            <span class="text-sorting">2026 / 2027</span>
+        </div>
+        <div class="row row-cols-3 g-2 text-center">
+            <div class="col">
+                <div class="border rounded-3 p-3">
+                    <app-stat-card [value]="player.puntos" label="Puntos"></app-stat-card>
+                </div>
+            </div>
+            <div class="col">
+                <div class="border rounded-3 p-3">
+                    <app-stat-card [value]="player.asistencias" label="Asistencias"></app-stat-card>
+                </div>
+            </div>
+            <div class="col">
+                <div class="border rounded-3 p-3">
+                    <app-stat-card [value]="player.rebotes" label="Rebotes"></app-stat-card>
+                </div>
+            </div>
+        </div>
+        <p *ngIf="player.biografia" class="card-details mb-0">{{ player.biografia }}</p>
+    </ng-container>
+
+    <!-- MODO EDICIÓN -->
+    <ng-template #editForm>
+        <form [formGroup]="form" (ngSubmit)="save()" novalidate class="row g-2 border-top pt-3">
+
+            <div class="col-6" *ngFor="let f of textFields">
+                <label class="form-label small mb-1" [for]="'edit-' + f.name">{{ f.label }}</label>
+                <input type="text" class="form-control form-control-sm" [id]="'edit-' + f.name"
+                    [formControlName]="f.name" [class.is-invalid]="isInvalid(f.name)">
+                <div class="invalid-feedback">Campo obligatorio.</div>
+            </div>
+
+            <div class="col-6">
+                <label class="form-label small mb-1" for="edit-posicion">Posición</label>
+                <select id="edit-posicion" class="form-select form-select-sm" formControlName="posicion"
+                    [class.is-invalid]="isInvalid('posicion')">
+                    <option value="" disabled>Selecciona una posición.</option>
+                    <option *ngFor="let p of posiciones" [value]="p">{{ p }}</option>
+                </select>
+                <div class="invalid-feedback">Selecciona una posición.</div>
+            </div>
+
+            <div class="col-4" *ngFor="let f of numberFields">
+                <label class="form-label small mb-1" [for]="'edit-' + f.name">{{ f.label }}</label>
+                <input type="number" class="form-control form-control-sm" [id]="'edit-' + f.name"
+                    [formControlName]="f.name" [step]="f.step" [class.is-invalid]="isInvalid(f.name)">
+                <div class="invalid-feedback">{{ f.error }}</div>
+            </div>
+
+            <div class="col-6">
+                <label class="form-label small mb-1" for="edit-foto">Foto</label>
+                <input type="file" id="edit-foto" class="form-control form-control-sm" accept="image/*"
+                    (change)="onFileSelected($event, 'image')">
+                <div class="formt-text text-truncate">
+                    {{ imageFile ? 'Nueva: ' + imageFile.name : 'Actual: ' + (form.value.foto || '-') }}
+                </div>
+            </div>
+
+            <div class="col-6">
+                <label class="form-label small mb-1" for="edit-video">Vídeo</label>
+                <input type="file" id="edit-video" class="form-control form-control-sm" accept="video/*"
+                    (change)="onFileSelected($event, 'video')">
+                <div class="form-text text-truncate">
+                    {{ videoFile ? 'Nuevo: ' + videoFile.name : 'Actual: ' + (form.value.videoUrl || '-') }}
+                </div>
+            </div>
+
+            <div *ngIf="fileError" class="col-12 small text-danger">{{ fileError }}</div>
+
+            <div class="col-12">
+                <label class="form-label small mb-1" for="edit-biografia">Biografía</label>
+                <textarea id="edit-biografia" rows="3" class="form-control form-control-sm"
+                    formControlName="biografia"></textarea>
+            </div>
+
+            <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+                <button type="button" class="btn btn-sm btn-outline-secondary" (click)="cancel()" [disabled]="saving">
+                    Cancelar
+                </button>
+                <button type="submit" class="btn btn-sm btn-primary" [disabled]="saving">
+                    {{ saving ? ((imageFile || videoFile) ? 'Subiendo archivos...' : 'Guardando...') : 'Guardar' }}
+                </button>
+            </div>
+        </form>
+    </ng-template>
+</div>
+
+<ng-template #noPlayer>
+    <div class="player-card card-details text-center">
+        Selecciona un jugador para ver los detalles.
+    </div>
+</ng-template>

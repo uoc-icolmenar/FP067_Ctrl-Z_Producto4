@@ -1,0 +1,85 @@
+# ============================================================
+#  Comunes (web + mobile)
+# ============================================================
+
+# Dependencias
+node_modules/
+
+# Logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+testem.log
+
+# Variables de entorno locales
+.env*.local
+
+# Credenciales de Firebase / claves (nunca al repo)
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+
+# Ficheros comprimidos
+*.zip
+*.tar.gz
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# IDEs y editores
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.history/
+
+# Visual Studio Code (solo se versiona la config compartida)
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Varios
+*.tsbuildinfo
+*.sh
+.sandboxignore
+
+# ============================================================
+#  web/ (Angular)
+# ============================================================
+web/dist/
+web/tmp/
+web/out-tsc/
+web/bazel-out/
+web/.angular/
+web/.sass-cache/
+web/connect.lock
+web/coverage/
+web/libpeerconnection.log
+web/typings/
+
+# ============================================================
+#  mobile/ (Expo / React Native)
+# ============================================================
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/expo-env.d.ts
+mobile/.metro-health-check*
+
+# Carpetas nativas generadas
+mobile/ios/
+mobile/android/
+mobile/.kotlin/
+
+# Firma y certificados
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.mobileprovision
