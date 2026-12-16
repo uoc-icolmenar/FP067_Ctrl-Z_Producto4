@@ -1,8 +1,32 @@
 import { registerRootComponent } from 'expo';
 
+import { Platform } from 'react-native';
+
+import {
+  getMessaging,
+  setBackgroundMessageHandler,
+} from '@react-native-firebase/messaging';
+
 import App from './App';
 
-// registerRootComponent calls AppRegistry.registerComponent('main', () => App);
-// It also ensures that whether you load the app in Expo Go or in a native build,
-// the environment is set up appropriately
+// Configurar recepción de mensajes en segundo plano.
+if (Platform.OS === 'android') {
+
+  const messaging = getMessaging();
+
+  setBackgroundMessageHandler(
+    messaging,
+    async (remoteMessage) => {
+
+      console.log(
+        'Notificación recibida en segundo plano:',
+        remoteMessage
+      );
+
+    }
+  );
+
+}
+
+// Registrar la aplicación.
 registerRootComponent(App);

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1043953342169",
+    "project_id": "fp067-ctrl-z-producto2",
+    "storage_bucket": "fp067-ctrl-z-producto2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1043953342169:android:0e11716a6bb465f66a90c8",
+        "android_client_info": {
+          "package_name": "com.ctrlz.equipobasket"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDBqNcaWUF48vKoLhQ4TiO2QGPGlbnCtxA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
