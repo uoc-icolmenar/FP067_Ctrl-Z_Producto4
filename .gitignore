@@ -83,3 +83,11 @@ mobile/.kotlin/
 *.p8
 *.p12
 *.mobileprovision
+
+# ============================================================
+#  functions/ (Cloud Functions)
+# ============================================================
+functions/node_modules/
+firebase-debug.log
+firebase-debug.*.log
+ui-debug.log
