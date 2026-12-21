@@ -32,7 +32,7 @@ function buildUpdateMessage(before, after) {
     return {
         title: 'Jugador actualizado',
         body: `Se han actualizado los datos de ${nombre}.`,
-    };
+    }
 }
 
 module.exports = { buildCreateMessage, buildUpdateMessage };
