@@ -42,7 +42,7 @@ exports.onPlayerUpdated = onDocumentUpdated('players/{playerId}', async (event) 
     await sendToPlayersTopic(message, 'player_updated', event.params.playerId);
 });
 
-// El SDK no puede suscribirse a topics: lo hace el servidor con su token.
+// El SDK web no puede suscribirse a topics: lo hace el servidor con su token.
 exports.registerWebToken = onCall(async (request) => {
     const token = request.data?.token;
     if (typeof token !== 'string' || token.length === 0) {
@@ -54,5 +54,5 @@ exports.registerWebToken = onCall(async (request) => {
         logger.error('Error al suscribir el token web', result.errors);
         throw new HttpsError('internal', 'No se ha podido activar la suscripción.');
     }
-    return { suscribed: true };
+    return { subscribed: true };
 });
