@@ -5,7 +5,8 @@ import { routes } from './app.routes';
 
 import {
   provideFirebaseApp,
-  initializeApp
+  initializeApp,
+  getApp
 } from '@angular/fire/app';
 
 import {
@@ -22,6 +23,11 @@ import {
   provideMessaging,
   getMessaging
 } from '@angular/fire/messaging';
+
+import {
+  provideFunctions,
+  getFunctions
+} from '@angular/fire/functions';
 
 import { environment } from '../environments/environment';
 
@@ -43,6 +49,11 @@ export const appConfig: ApplicationConfig = {
 
     provideMessaging(() =>
       getMessaging()
+    ),
+    
+    // Misma región que las Cloud Functions desplegadas
+    provideFunctions(() => 
+      getFunctions(getApp(), 'europe-southwest1')
     )
   ]
 };
