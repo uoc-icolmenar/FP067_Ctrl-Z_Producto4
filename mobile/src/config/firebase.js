@@ -1,5 +1,6 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { getFirestore, initializeFirestore } from 'firebase/firestore';
+import { Platform } from 'react-native';
 
 // Configuración web del proyecto Firebase (la misma base de datos del Producto 2)
 const firebaseConfig = {
@@ -14,4 +15,8 @@ const firebaseConfig = {
 // getApps() evita el error "duplicate-app" cuando Fast Refresh recarga este módulo.
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
-export const db = getFirestore(app);
+// En Android/iOS el canal en tiempo real (WebChannel) puede no conectar:
+// el long polling usa peticiones HTTP normales y funciona siempre.
+export const db = Platform.OS === 'web'
+  ? getFirestore(app)
+  : initializeFirestore(app, { experimentalForceLongPolling: true });

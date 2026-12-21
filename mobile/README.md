@@ -23,7 +23,7 @@ La cabecera de navegación muestra el título de cada pantalla, el botón de vol
 
 | Enunciado | Implementación | Motivo |
 |---|---|---|
-| `@react-native-firebase` | SDK web de `firebase` (modular) | Los módulos nativos no funcionan en Expo Go ni en CodeSandbox |
+| `@react-native-firebase` | Solo para Messaging, en el *dev build* de Android; Firestore usa el SDK web | Sus módulos nativos no existen en Expo Go ni en CodeSandbox: allí la app funciona sin notificaciones push |
 | `componentDidMount` + `once()` (Realtime Database) | `useEffect` + `getDocs()` (Cloud Firestore) | Los datos del Producto 2 están en Firestore; componentes funcionales con *hooks* |
 | React Native Navigation | React Navigation (`native-stack`) | Librería compatible con Expo y con la versión web |
 
@@ -76,9 +76,10 @@ npm install
 
 | Comando | Descripción |
 |---|---|
-| `npm start` | Arranca Expo (escanear el QR con Expo Go) |
+| `npm start` | Arranca Metro para el *dev build* ya instalado |
 | `npm run web` | Abre la app en el navegador |
-| `npm run android` | Abre la app en un emulador Android |
+| `npx expo start --go` | Arranca para Expo Go (sin notificaciones push) |
+| `npm run android` | Compila e instala el *dev build* de Android (requiere Android Studio) |
 | `npx expo-doctor` | Comprueba que las dependencias son compatibles con el SDK |
 
 > ⚠️ Para añadir librerías usar **`npx expo install <paquete>`** (no `npm install <paquete>`): Expo elige la versión compatible con el SDK.
