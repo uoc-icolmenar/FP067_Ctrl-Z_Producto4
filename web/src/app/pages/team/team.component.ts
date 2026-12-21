@@ -4,6 +4,7 @@ import { PlayersListComponent } from '../../components/organisms/players-list/pl
 import { PlayerDetailComponent } from '../../components/organisms/player-detail/player-detail.component';
 import { PlayerMediaComponent } from '../../components/organisms/player-media/player-media.component';
 import { PlayerFormComponent, PlayerFormResult } from '../../components/organisms/player-form/player-form.component';
+import { PushNotificationsComponent } from '../../components/organisms/push-notifications/push-notifications.component';
 import { ButtonComponent } from '../../components/atoms/button/button.component';
 
 import { TeamLayoutComponent } from '../../components/templates/team-layout/team-layout.component';
@@ -26,7 +27,8 @@ import { PlayerService } from '../../services/player.service';
     PlayersListComponent,
     PlayerDetailComponent,
     PlayerMediaComponent,
-    PlayerFormComponent
+    PlayerFormComponent,
+    PushNotificationsComponent
   ],
   templateUrl: './team.component.html',
   styleUrl: './team.component.css',
