@@ -83,3 +83,14 @@ mobile/.kotlin/
 *.p8
 *.p12
 *.mobileprovision
+
+# Firebase Cloud Functions y emuladores
+
+# Logs generados por Firebase
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+
+# Archivos temporales de los emuladores
+.firebase/
